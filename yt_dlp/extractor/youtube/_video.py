@@ -3938,10 +3938,10 @@ class YoutubeIE(YoutubeBaseInfoExtractor):
                     xtags = fmt_stream.get('xtags')
                     is_broken = False
                     if (
-                        (str(fmt_stream.get('qualityOrdinal')).endswith('_SAVER')
-                         or fmt_stream.get('audioQuality') == 'AUDIO_QUALITY_ULTRALOW')
-                       and client_name in ('android', 'android_vr', 'ios')
-                       ):
+                        ('AUDIO_QUALITY_ULTRALOW' == fmt_stream.get('audioQuality')
+                            or str(fmt_stream.get('qualityOrdinal')).endswith('_SAVER'))
+                        and client_name in ('android', 'android_vr', 'ios')
+                    ):
                         # These formats are broken for SABR on these clients.
                         # Probably requires some extra information in the sabr request to enable them.
                         is_broken = True
